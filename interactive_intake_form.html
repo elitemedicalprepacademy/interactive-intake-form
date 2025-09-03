@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Medical Prep Academy - Student Intake Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #e0e0e0;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            width: 14%;
+        }
+        
+        .form-container {
+            padding: 40px 30px;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            color: #34495e;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .checkbox-item:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .checkbox-item.checked {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .checkbox-item input {
+            margin-right: 10px;
+        }
+        
+        .radio-group {
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .radio-item:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .radio-item.selected {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .radio-item input {
+            margin-right: 10px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #34495e;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .step-indicator {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .completion-message {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .completion-message h2 {
+            color: #27ae60;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .completion-message p {
+            color: #34495e;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Elite Medical Prep Academy</h1>
+            <p>Student Intake Form - Study & Strategy Session</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        
+        <div class="form-container">
+            <form id="intakeForm">
+                <!-- Section 1: Program & Timeline -->
+                <div class="section active" data-section="1">
+                    <div class="step-indicator">Step 1 of 7</div>
+                    <h2 class="section-title">Program & Timeline</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Which program are you preparing for? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="cna" name="program" value="CNA Certification Prep" required>
+                                <label for="cna">CNA Certification Prep</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="ma" name="program" value="Medical Assistant Prep" required>
+                                <label for="ma">Medical Assistant Prep</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="mas" name="program" value="Medical Administrative Specialist Prep" required>
+                                <label for="mas">Medical Administrative Specialist Prep</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="mb" name="program" value="Medical Billing Prep" required>
+                                <label for="mb">Medical Billing Prep</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Timeline & Urgency -->
+                <div class="section" data-section="2">
+                    <div class="step-indicator">Step 2 of 7</div>
+                    <h2 class="section-title">Timeline & Goals</h2>
+                    
+                    <div class="form-group">
+                        <label for="targetDate">Target exam or completion date *</label>
+                        <input type="text" id="targetDate" name="targetDate" placeholder="e.g., March 2025" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>How urgent is your timeline? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="urgent1" name="urgency" value="Very urgent (1-2 months)" required>
+                                <label for="urgent1">Very urgent (need to pass within 1-2 months)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="urgent2" name="urgency" value="Somewhat urgent (3-4 months)" required>
+                                <label for="urgent2">Somewhat urgent (need to pass within 3-4 months)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="urgent3" name="urgency" value="Flexible timeline (5+ months)" required>
+                                <label for="urgent3">Flexible timeline (5+ months)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Study Commitment -->
+                <div class="section" data-section="3">
+                    <div class="step-indicator">Step 3 of 7</div>
+                    <h2 class="section-title">Study Commitment & Availability</h2>
+                    
+                    <div class="form-group">
+                        <label>How many hours per week can you realistically commit to studying? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="hours1" name="studyHours" value="0-5 hours" required>
+                                <label for="hours1">0–5 hours</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="hours2" name="studyHours" value="6-10 hours" required>
+                                <label for="hours2">6–10 hours</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="hours3" name="studyHours" value="11-15 hours" required>
+                                <label for="hours3">11–15 hours</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="hours4" name="studyHours" value="16-20 hours" required>
+                                <label for="hours4">16–20 hours</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="hours5" name="studyHours" value="20+ hours" required>
+                                <label for="hours5">20+ hours</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="schedule">What days and times work best for your study schedule? *</label>
+                        <textarea id="schedule" name="schedule" placeholder="e.g., weekday evenings after 6pm, weekend mornings, etc." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What are your biggest time constraints? (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="constraint1" name="constraints" value="Full-time work schedule">
+                                <label for="constraint1">Full-time work schedule</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="constraint2" name="constraints" value="Family/childcare responsibilities">
+                                <label for="constraint2">Family/childcare responsibilities</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="constraint3" name="constraints" value="School commitments">
+                                <label for="constraint3">School commitments</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="constraint4" name="constraints" value="Irregular work hours">
+                                <label for="constraint4">Irregular work hours</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="constraint5" name="constraints" value="Other major commitments">
+                                <label for="constraint5">Other major commitments</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Background -->
+                <div class="section" data-section="4">
+                    <div class="step-indicator">Step 4 of 7</div>
+                    <h2 class="section-title">Experience & Background</h2>
+                    
+                    <div class="form-group">
+                        <label>Do you have any healthcare experience or training? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="exp1" name="experience" value="No healthcare experience" required>
+                                <label for="exp1">No healthcare experience</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="exp2" name="experience" value="Some healthcare experience (less than 1 year)" required>
+                                <label for="exp2">Some healthcare experience (less than 1 year)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="exp3" name="experience" value="Moderate healthcare experience (1-3 years)" required>
+                                <label for="exp3">Moderate healthcare experience (1-3 years)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="exp4" name="experience" value="Extensive healthcare experience (3+ years)" required>
+                                <label for="exp4">Extensive healthcare experience (3+ years)</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Have you attempted this certification exam before? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="attempt1" name="previousAttempt" value="No, this is my first attempt" required>
+                                <label for="attempt1">No, this is my first attempt</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="attempt2" name="previousAttempt" value="Yes, I've attempted this exam before" required>
+                                <label for="attempt2">Yes, I've attempted this exam before</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="attempt3" name="previousAttempt" value="Yes, I've attempted a different healthcare certification" required>
+                                <label for="attempt3">Yes, I've attempted a different healthcare certification</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Learning Preferences -->
+                <div class="section" data-section="5">
+                    <div class="step-indicator">Step 5 of 7</div>
+                    <h2 class="section-title">Learning Preferences & Challenges</h2>
+                    
+                    <div class="form-group">
+                        <label>What is your preferred way to learn new material? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="learn1" name="learningStyle" value="Visual (videos, charts, diagrams)" required>
+                                <label for="learn1">Visual (videos, charts, diagrams)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="learn2" name="learningStyle" value="Reading/Writing (textbooks, notes)" required>
+                                <label for="learn2">Reading/Writing (textbooks, notes)</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="learn3" name="learningStyle" value="Hands-on practice and application" required>
+                                <label for="learn3">Hands-on practice and application</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="learn4" name="learningStyle" value="Discussion and explanation" required>
+                                <label for="learn4">Discussion and explanation</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="learn5" name="learningStyle" value="Combination of methods" required>
+                                <label for="learn5">Combination of methods</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What are your biggest study challenges? (select all that apply)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge1" name="challenges" value="Time management and staying organized">
+                                <label for="challenge1">Time management and staying organized</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge2" name="challenges" value="Test anxiety and stress">
+                                <label for="challenge2">Test anxiety and stress</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge3" name="challenges" value="Staying motivated and consistent">
+                                <label for="challenge3">Staying motivated and consistent</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge4" name="challenges" value="Understanding complex concepts">
+                                <label for="challenge4">Understanding complex concepts</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge5" name="challenges" value="Retaining information long-term">
+                                <label for="challenge5">Retaining information long-term</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge6" name="challenges" value="Applying knowledge to test questions">
+                                <label for="challenge6">Applying knowledge to test questions</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="challenge7" name="challenges" value="Lack of clear study direction">
+                                <label for="challenge7">Lack of clear study direction</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: Areas of Concern & Support -->
+                <div class="section" data-section="6">
+                    <div class="step-indicator">Step 6 of 7</div>
+                    <h2 class="section-title">Areas of Concern & Support Needs</h2>
+                    
+                    <div class="form-group">
+                        <label for="concerns">Based on what you know about your chosen program, what topics or skills are you most worried about? *</label>
+                        <textarea id="concerns" name="concerns" placeholder="e.g., medical terminology, hands-on procedures, coding, patient care, etc." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>How comfortable are you with technology and online learning tools? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="tech1" name="techComfort" value="Very comfortable - love using apps and digital tools" required>
+                                <label for="tech1">Very comfortable - love using apps and digital tools</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="tech2" name="techComfort" value="Somewhat comfortable - can learn new tools with guidance" required>
+                                <label for="tech2">Somewhat comfortable - can learn new tools with guidance</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="tech3" name="techComfort" value="Basic comfort - prefer simple, straightforward tools" required>
+                                <label for="tech3">Basic comfort - prefer simple, straightforward tools</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="tech4" name="techComfort" value="Need support - not very comfortable with technology" required>
+                                <label for="tech4">Need support - not very comfortable with technology</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>What type of support and accountability works best for you? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="support1" name="supportType" value="I'm very self-directed, just need a good plan" required>
+                                <label for="support1">I'm very self-directed, just need a good plan</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="support2" name="supportType" value="I like regular check-ins and progress updates" required>
+                                <label for="support2">I like regular check-ins and progress updates</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="support3" name="supportType" value="I need structured deadlines and assignments" required>
+                                <label for="support3">I need structured deadlines and assignments</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="support4" name="supportType" value="I work best with frequent guidance and support" required>
+                                <label for="support4">I work best with frequent guidance and support</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 7: Goals & Additional Info -->
+                <div class="section" data-section="7">
+                    <div class="step-indicator">Step 7 of 7</div>
+                    <h2 class="section-title">Goals & Final Details</h2>
+                    
+                    <div class="form-group">
+                        <label for="goals">What is your main goal for earning this certification? What will success mean to you? *</label>
+                        <textarea id="goals" name="goals" placeholder="e.g., career change, advancement, job security, personal achievement, etc." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>How committed are you to following a structured study plan? *</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="commit1" name="commitment" value="Extremely committed - I'll stick to the plan exactly" required>
+                                <label for="commit1">Extremely committed - I'll stick to the plan exactly</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="commit2" name="commitment" value="Very committed - minor adjustments are okay" required>
+                                <label for="commit2">Very committed - minor adjustments are okay</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="commit3" name="commitment" value="Moderately committed - I may need some flexibility" required>
+                                <label for="commit3">Moderately committed - I may need some flexibility</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="commit4" name="commitment" value="I'll try my best but may need extra support" required>
+                                <label for="commit4">I'll try my best but may need extra support</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additional">Is there anything else important we should know about your situation, schedule, or learning needs?</label>
+                        <textarea id="additional" name="additional" placeholder="Any additional information that would help us create the best study plan for you..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Completion Section -->
+                <div class="section" data-section="complete">
+                    <div class="completion-message">
+                        <h2>✅ Form Submitted Successfully!</h2>
+                        <p><strong>Thank you for completing your intake form!</strong></p>
+                        <p>You'll receive your pretest within 24 hours, and we'll schedule your personalized strategy session shortly after.</p>
+                        <p>Check your email for next steps and additional information.</p>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeSection(-1)">Previous</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeSection(1)">Next</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">Submit Form</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 7;
+
+        function updateProgress() {
+            const progress = (currentSection / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function showSection(sectionNum) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show current section
+            document.querySelector(`[data-section="${sectionNum}"]`).classList.add('active');
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').style.display = sectionNum === 1 ? 'none' : 'inline-block';
+            document.getElementById('nextBtn').style.display = sectionNum === totalSections ? 'none' : 'inline-block';
+            document.getElementById('submitBtn').style.display = sectionNum === totalSections ? 'inline-block' : 'none';
+            
+            updateProgress();
+        }
+
+        function changeSection(direction) {
+            if (direction === 1 && currentSection < totalSections) {
+                // Validate current section before proceeding
+                if (validateCurrentSection()) {
+                    currentSection++;
+                    showSection(currentSection);
+                }
+            } else if (direction === -1 && currentSection > 1) {
+                currentSection--;
+                showSection(currentSection);
+            }
+        }
+
+        function validateCurrentSection() {
+            const currentSectionElement = document.querySelector(`[data-section="${currentSection}"]`);
+            const requiredInputs = currentSectionElement.querySelectorAll('input[required], textarea[required], select[required]');
+            
+            for (let input of requiredInputs) {
+                if (input.type === 'radio') {
+                    const radioGroup = currentSectionElement.querySelectorAll(`input[name="${input.name}"]`);
+                    const isChecked = Array.from(radioGroup).some(radio => radio.checked);
+                    if (!isChecked) {
+                        alert('Please answer all required questions before continuing.');
+                        return false;
+                    }
+                } else if (!input.value.trim()) {
+                    alert('Please fill in all required fields before continuing.');
+                    input.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Handle form submission
+        document.getElementById('intakeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Handle checkboxes (multiple values)
+            const checkboxGroups = ['constraints', 'challenges'];
+            checkboxGroups.forEach(group => {
+                const checkboxes = document.querySelectorAll(`input[name="${group}"]:checked`);
+                data[group] = Array.from(checkboxes).map(cb => cb.value);
+            });
+            
+            // Store data (in a real application, you'd send this to your server)
+            console.log('Form Data:', data);
+            localStorage.setItem('intakeFormData', JSON.stringify(data));
+            
+            // Show completion message
+            currentSection = 'complete';
+            
